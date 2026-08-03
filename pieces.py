@@ -58,8 +58,22 @@ class Pawn(Piece):
             else:
                 return [[row - 1, col]]
 
+class Knight(Piece):
+    def __init__(self, color, row, col):
+        super().__init__(color, row, col)
+        setattr(self, 'symbol', 'K' if color == 'white' else 'k')
 
-
+    def get_moves(self, board):
+        row = self.row
+        col = self.col
+        moves = []
+        position_changes = ((1, 2), (-1, 2), (1, -2), (-1, -2), (2, 1), (-2, 1), (2, -1), (-2, -1))
+        for change in position_changes:
+            new_row = row + change[0]
+            new_col = col + change[1]
+            if 0 <= new_row <= 7 and 0 <= new_col <= 7 and (board[new_row][new_col] is None or board[new_row][new_col].color != self.color):
+                moves.append([new_row, new_col])
+        return moves
 
 
 
