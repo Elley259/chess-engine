@@ -8,6 +8,25 @@ class Piece:
         '''return all possible moves'''
         return []
 
+    def get_moves_in_direction(self, directions, board):
+        '''checks the movement of the piece across the board in the specified directions'''
+        moves = []
+        for dr, dc in directions:
+            row = self.row + dr
+            col = self.col + dc
+
+            while 0 <= row <= 7 and 0 <= col <= 7:
+                if board[row][col] is None:
+                    moves.append([row, col])
+                else:
+                    if board[row][col].color != self.color:
+                        moves.append([row, col])
+                    break
+
+                row += dr
+                col += dc
+        return moves
+
     @property
     def coordinates(self):
         '''getter for the coordinates of the shape'''
@@ -61,7 +80,7 @@ class Pawn(Piece):
 class Knight(Piece):
     def __init__(self, color, row, col):
         super().__init__(color, row, col)
-        setattr(self, 'symbol', 'K' if color == 'white' else 'k')
+        setattr(self, 'symbol', 'N' if color == 'white' else 'n')
 
     def get_moves(self, board):
         row = self.row
@@ -74,6 +93,26 @@ class Knight(Piece):
             if 0 <= new_row <= 7 and 0 <= new_col <= 7 and (board[new_row][new_col] is None or board[new_row][new_col].color != self.color):
                 moves.append([new_row, new_col])
         return moves
+
+class Bishop(Piece):
+    def __init__(self, color, row, col):
+        super().__init__(color, row, col)
+        setattr(self, 'symbol', 'B' if color == 'white' else 'b')
+
+    def get_moves(self, board):
+        row = self.row
+        col = self.col
+        moves = self.get_moves_in_direction(((1, 1), (1, -1), (-1, 1), (-1, -1)), board)
+        return moves
+
+
+
+
+
+
+
+
+
 
 
 

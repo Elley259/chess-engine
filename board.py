@@ -1,4 +1,4 @@
-from pieces import Rook, Pawn, Knight
+from pieces import Rook, Pawn, Knight, Bishop
 
 def create_board():
     #create empty board
@@ -24,6 +24,12 @@ def fill_board(board):
     board[0][6] = Knight('white', 0, 6)
     board[0][1] = Knight('white', 0, 1)
 
+    # add bishops
+    board[7][5] = Bishop('black', 7, 5)
+    board[7][2] = Bishop('black', 7, 2)
+    board[0][5] = Bishop('white', 0, 5)
+    board[0][2] = Bishop('white', 0, 2)
+
     #add rooks
     board[7][7] = Rook('black', 7, 7)
     board[7][0] = Rook('black', 7, 0)
@@ -33,11 +39,9 @@ def fill_board(board):
     return board
 
 def output_board(board):
-    # Цвет фона
+
     BG_WHITE = '\033[48;5;246m'
     BG_BLACK = '\033[48;5;236m'
-
-    # Сброс
     RESET = '\033[0m'
 
     pretty_board = []
