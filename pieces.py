@@ -43,14 +43,7 @@ class Rook(Piece):
         setattr(self, 'symbol', 'R' if color == 'white' else 'r')
 
     def get_moves(self, board):
-        moves = []
-        for col in range(8):
-            if col != self.col:
-                moves.append((self.row, col))
-        for row in range(8):
-            if row != self.row:
-                moves.append((row, self.col))
-
+        moves = self.get_moves_in_direction(((1, 0), (0, 1), (-1, 0), (0, -1)), board)
         return moves
 
 class Pawn(Piece):
@@ -100,8 +93,6 @@ class Bishop(Piece):
         setattr(self, 'symbol', 'B' if color == 'white' else 'b')
 
     def get_moves(self, board):
-        row = self.row
-        col = self.col
         moves = self.get_moves_in_direction(((1, 1), (1, -1), (-1, 1), (-1, -1)), board)
         return moves
 

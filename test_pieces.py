@@ -1,5 +1,5 @@
 import unittest
-from pieces import Bishop, Knight, Pawn
+from pieces import Bishop, Knight, Pawn, Rook
 from board import create_board
 
 class KnightTestCase(unittest.TestCase):
@@ -30,7 +30,6 @@ class KnightTestCase(unittest.TestCase):
         self.assertEqual(sorted(moves), sorted(real_moves))
 
 
-
 class BishopTestCase(unittest.TestCase):
     def test_bishop_center(self):
         #test on empty board
@@ -58,6 +57,33 @@ class BishopTestCase(unittest.TestCase):
         real_moves = [[1, 2], [1, 4], [2, 5], [3, 6]]
         self.assertEqual(sorted(moves), sorted(real_moves))
 
+
+class RookTestCase(unittest.TestCase):
+    def test_rook_center(self):
+        #test on empty board
+        board = create_board()
+        rook = Rook('black', 4, 4)
+        moves = rook.get_moves(board)
+        real_moves = [[7, 4], [6, 4], [5, 4], [3, 4], [2, 4], [1, 4], [0, 4], [4, 0], [4, 1], [4, 2], [4, 3], [4, 5], [4, 6], [4, 7]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_rook_corner(self):
+        #test on empty board
+        board = create_board()
+        rook = Rook('black', 0, 0)
+        moves = rook.get_moves(board)
+        real_moves = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_rook_with_pieces(self):
+        # test on filled board
+        board = create_board()
+        rook = Rook('black', 0, 4)
+        board[4][4] = Pawn('white', 4, 4)
+        board[0][1] = Pawn('black', 0, 1)
+        moves = rook.get_moves(board)
+        real_moves = [[0, 2], [0, 3], [0, 5], [0, 6], [0, 7], [1, 4], [2, 4], [3, 4], [4, 4]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
 
 
 if __name__ == '__main__':
