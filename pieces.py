@@ -40,7 +40,7 @@ class Piece:
 class Rook(Piece):
     def __init__(self, color, row, col):
         super().__init__(color, row, col)
-        setattr(self, 'symbol', 'R' if color == 'white' else 'r')
+        self.symbol = 'R' if color == 'white' else 'r'
 
     def get_moves(self, board):
         moves = self.get_moves_in_direction(((1, 0), (0, 1), (-1, 0), (0, -1)), board)
@@ -49,7 +49,7 @@ class Rook(Piece):
 class Pawn(Piece):
     def __init__(self, color, row, col):
         super().__init__(color, row, col)
-        setattr(self, 'symbol', 'P' if color == 'white' else 'p')
+        self.symbol = 'P' if color == 'white' else 'p'
 
     def get_moves(self, board):
         #логику взятия,взятия на проходе, превращения в фигуру на конце доски сделаю после базовой реализации всех фигур
@@ -73,7 +73,7 @@ class Pawn(Piece):
 class Knight(Piece):
     def __init__(self, color, row, col):
         super().__init__(color, row, col)
-        setattr(self, 'symbol', 'N' if color == 'white' else 'n')
+        self.symbol = 'N' if color == 'white' else 'n'
 
     def get_moves(self, board):
         row = self.row
@@ -90,13 +90,20 @@ class Knight(Piece):
 class Bishop(Piece):
     def __init__(self, color, row, col):
         super().__init__(color, row, col)
-        setattr(self, 'symbol', 'B' if color == 'white' else 'b')
+        self.symbol = 'B' if color == 'white' else 'b'
 
     def get_moves(self, board):
         moves = self.get_moves_in_direction(((1, 1), (1, -1), (-1, 1), (-1, -1)), board)
         return moves
 
+class Queen(Piece):
+    def __init__(self, color, row, col):
+        super().__init__(color, row, col)
+        self.symbol = 'Q' if color == 'white' else 'q'
 
+    def get_moves(self, board):
+        moves = self.get_moves_in_direction(((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (0, 1), (-1, 0), (0, -1)), board)
+        return moves
 
 
 

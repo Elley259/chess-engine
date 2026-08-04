@@ -1,4 +1,4 @@
-from pieces import Rook, Pawn, Knight, Bishop
+from pieces import Rook, Pawn, Knight, Bishop, Queen
 
 def create_board():
     #create empty board
@@ -35,6 +35,10 @@ def fill_board(board):
     board[7][0] = Rook('black', 7, 0)
     board[0][7] = Rook('white', 0, 7)
     board[0][0] = Rook('white', 0, 0)
+
+    #add queens
+    board[0][3] = Queen('white', 0, 3)
+    board[7][3] = Queen('black', 7, 3)
 
     return board
 

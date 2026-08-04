@@ -1,5 +1,5 @@
 import unittest
-from pieces import Bishop, Knight, Pawn, Rook
+from pieces import Bishop, Knight, Pawn, Rook, Queen
 from board import create_board
 
 class KnightTestCase(unittest.TestCase):
@@ -85,6 +85,34 @@ class RookTestCase(unittest.TestCase):
         real_moves = [[0, 2], [0, 3], [0, 5], [0, 6], [0, 7], [1, 4], [2, 4], [3, 4], [4, 4]]
         self.assertEqual(sorted(moves), sorted(real_moves))
 
+class QueenTestCase(unittest.TestCase):
+    def test_queen_center(self):
+        #test on empty board
+        board = create_board()
+        queen = Queen('black', 4, 4)
+        moves = queen.get_moves(board)
+        real_moves = [[1, 7], [2, 6], [3, 5], [5, 3], [6, 2], [7, 1], [0, 0], [1, 1], [2, 2], [3, 3], [5, 5], [6, 6], [7, 7], [7, 4], [6, 4], [5, 4], [3, 4], [2, 4], [1, 4], [0, 4], [4, 0], [4, 1], [4, 2], [4, 3], [4, 5], [4, 6], [4, 7]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_queen_corner(self):
+        #test on empty board
+        board = create_board()
+        queen = Queen('black', 0, 0)
+        moves = queen.get_moves(board)
+        real_moves = [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_queen_with_pieces(self):
+        # test on filled board
+        board = create_board()
+        queen = Queen('black', 0, 3)
+        board[3][6] = Pawn('white', 3, 6)
+        board[2][1] = Pawn('black', 2, 1)
+        board[1][3] = Pawn('white', 1, 3)
+        board[0][5] = Pawn('black', 0, 5)
+        moves = queen.get_moves(board)
+        real_moves = [[0, 0], [0, 1], [0, 2], [0, 4], [1, 2], [1, 3], [1, 4], [2, 5], [3, 6]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
 
 if __name__ == '__main__':
     unittest.main()
