@@ -1,5 +1,5 @@
 import unittest
-from pieces import Bishop, Knight, Pawn, Rook, Queen
+from pieces import Bishop, Knight, Pawn, Rook, Queen, King
 from board import create_board
 
 class KnightTestCase(unittest.TestCase):
@@ -29,7 +29,6 @@ class KnightTestCase(unittest.TestCase):
         real_moves = [[2, 2], [2, 4], [1, 1]]
         self.assertEqual(sorted(moves), sorted(real_moves))
 
-
 class BishopTestCase(unittest.TestCase):
     def test_bishop_center(self):
         #test on empty board
@@ -56,7 +55,6 @@ class BishopTestCase(unittest.TestCase):
         moves = bishop.get_moves(board)
         real_moves = [[1, 2], [1, 4], [2, 5], [3, 6]]
         self.assertEqual(sorted(moves), sorted(real_moves))
-
 
 class RookTestCase(unittest.TestCase):
     def test_rook_center(self):
@@ -112,6 +110,35 @@ class QueenTestCase(unittest.TestCase):
         board[0][5] = Pawn('black', 0, 5)
         moves = queen.get_moves(board)
         real_moves = [[0, 0], [0, 1], [0, 2], [0, 4], [1, 2], [1, 3], [1, 4], [2, 5], [3, 6]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+class KingTestCase(unittest.TestCase):
+    def test_king_center(self):
+        #test on empty board
+        board = create_board()
+        king = King('black', 4, 4)
+        moves = king.get_moves(board)
+        real_moves = [[3, 3], [3, 4], [3, 5], [4, 3], [4, 5], [5, 3], [5, 4], [5, 5]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_king_corner(self):
+        #test on empty board
+        board = create_board()
+        king = King('black', 0, 0)
+        moves = king.get_moves(board)
+        real_moves = [[1, 1], [1, 0], [0, 1]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_king_with_pieces(self):
+        # test on filled board
+        board = create_board()
+        king = King('black', 2, 2)
+        board[3][3] = Pawn('white', 3, 3)
+        board[2][1] = Pawn('black', 2, 1)
+        board[1][2] = Pawn('white', 1, 2)
+        board[1][3] = Pawn('black', 1, 3)
+        moves = king.get_moves(board)
+        real_moves = [[3, 1], [3, 2], [3, 3], [2, 3], [1, 1], [1, 2]]
         self.assertEqual(sorted(moves), sorted(real_moves))
 
 if __name__ == '__main__':

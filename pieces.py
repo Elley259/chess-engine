@@ -8,23 +8,26 @@ class Piece:
         '''return all possible moves'''
         return []
 
-    def get_moves_in_direction(self, directions, board):
+    def get_moves_in_direction(self, directions, board, limit=10):
         '''checks the movement of the piece across the board in the specified directions'''
         moves = []
         for dr, dc in directions:
+            iterations = 0
             row = self.row + dr
             col = self.col + dc
 
-            while 0 <= row <= 7 and 0 <= col <= 7:
+            while 0 <= row <= 7 and 0 <= col <= 7 and iterations < limit:
                 if board[row][col] is None:
                     moves.append([row, col])
+                    iterations += 1
                 else:
                     if board[row][col].color != self.color:
                         moves.append([row, col])
+                        iterations += 1
                     break
-
                 row += dr
                 col += dc
+
         return moves
 
     @property
@@ -105,7 +108,14 @@ class Queen(Piece):
         moves = self.get_moves_in_direction(((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (0, 1), (-1, 0), (0, -1)), board)
         return moves
 
+class King(Piece):
+    def __init__(self, color, row, col):
+        super().__init__(color, row, col)
+        self.symbol = 'K' if color == 'white' else 'k'
 
+    def get_moves(self, board):
+        moves = self.get_moves_in_direction(((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (0, 1), (-1, 0), (0, -1)), board, 1)
+        return moves
 
 
 
