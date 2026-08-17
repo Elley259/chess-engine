@@ -60,23 +60,37 @@ class Pawn(Piece):
         self.symbol = 'P' if color == 'white' else 'p'
 
     def get_moves(self, board):
-        #логику взятия,взятия на проходе, превращения в фигуру на конце доски сделаю после базовой реализации всех фигур
+        #логику взятия на проходе, превращения в фигуру на конце доски сделаю после
         row = self.row
         col = self.col
+        res = []
+
         if self.color == 'white':
-            if board[row + 1][col] is not None:
-                return []
-            elif row == 1 and board[row + 2][col] is None:
-                return [[row + 1, col], [row + 2, col]]
-            else:
-                return [[row + 1, col]]
+            #проверка на возможность взятия
+            if isinstance(board[row + 1][col + 1], Piece) and board[row + 1][col + 1].color == 'black':
+                res.append([row + 1, col + 1])
+            if isinstance(board[row + 1][col - 1], Piece) and board[row + 1][col - 1].color == 'black':
+                res.append([row + 1, col - 1])
+
+            #проверка ходов вперед
+            if board[row + 1][col] is None:
+                res.append([row + 1, col])
+            if board[row + 1][col] is None and board[row + 2][col] is None and row == 1:
+                res.append([row + 2, col])
+
         else:
-            if board[row - 1][col] is not None:
-                return []
-            elif row == 6 and board[row - 2][col] is None:
-                return [[row - 1, col], [row - 2, col]]
-            else:
-                return [[row - 1, col]]
+            # проверка на возможность взятия
+            if isinstance(board[row - 1][col - 1], Piece) and board[row - 1][col - 1].color == 'white':
+                res.append([row - 1, col - 1])
+            if isinstance(board[row - 1][col + 1], Piece) and board[row - 1][col + 1].color == 'white':
+                res.append([row - 1, col + 1])
+
+            # проверка ходов вперед
+            if board[row - 1][col] is None:
+                res.append([row - 1, col])
+            if board[row - 1][col] is None and board[row - 2][col] is None and row == 6:
+                res.append([row - 2, col])
+        return res
 
 class Knight(Piece):
     def __init__(self, color, row, col):

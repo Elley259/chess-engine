@@ -9,8 +9,6 @@ def cell_translation(cells):
     from_row, from_col, to_row, to_col = int(from_c[1]) - 1, cols.index(from_c[0]), int(to_c[1]) - 1, cols.index(to_c[0])
     return (from_row, from_col, to_row, to_col)
 
-print(cell_translation('d2-d4'))
-
 def main():
     current_board = board.create_board()
     current_board = board.fill_board(current_board)

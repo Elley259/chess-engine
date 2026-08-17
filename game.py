@@ -12,7 +12,7 @@ class Game:
             piece.col = to_col
             self.board[from_row][from_col] = None
             self.board[to_row][to_col] = piece
-            self.current_turn = ['white', 'black'][1 - ['white', 'black'].index(self.current_turn)]
+            self.current_turn = 'black' if self.current_turn == 'white' else 'white'
             return self.board
         raise TypeError('Некорректные данные')
 
