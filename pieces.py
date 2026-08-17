@@ -1,3 +1,5 @@
+#from board import get_pieces_by_color
+
 class Piece:
     def __init__(self, color, row, col):
         self.color = color
@@ -30,6 +32,9 @@ class Piece:
 
         return moves
 
+    '''@staticmethod
+    def is_legal_move():'''
+
     @property
     def coordinates(self):
         '''getter for the coordinates of the shape'''
@@ -58,7 +63,7 @@ class Pawn(Piece):
         #логику взятия,взятия на проходе, превращения в фигуру на конце доски сделаю после базовой реализации всех фигур
         row = self.row
         col = self.col
-        if color == 'white':
+        if self.color == 'white':
             if board[row + 1][col] is not None:
                 return []
             elif row == 1 and board[row + 2][col] is None:
