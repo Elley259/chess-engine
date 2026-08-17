@@ -141,5 +141,39 @@ class KingTestCase(unittest.TestCase):
         real_moves = [[3, 1], [3, 2], [3, 3], [2, 3], [1, 1], [1, 2]]
         self.assertEqual(sorted(moves), sorted(real_moves))
 
+class PawnTestCase(unittest.TestCase):
+    def test_pawn_from_starting_position(self):
+        #test on empty board
+        board = create_board()
+        black_pawn = Pawn('black', 6, 1)
+        white_pawn = Pawn('white', 1, 1)
+        moves = black_pawn.get_moves(board) + white_pawn.get_moves(board)
+        real_moves = [[5, 1], [4, 1], [2, 1], [3, 1]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_pawn_center(self):
+        #test on empty board
+        board = create_board()
+        black_pawn = Pawn('black', 4, 2)
+        white_pawn = Pawn('white', 4, 5)
+        moves = black_pawn.get_moves(board) + white_pawn.get_moves(board)
+        real_moves = [[3, 2], [5, 5]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
+    def test_pawn_with_pieces(self):
+        # test on filled board
+        board = create_board()
+        black_pawn = Pawn('black', 5, 2)
+        white_pawn = Pawn('white', 2, 5)
+        board[4][1] = Pawn('white', 4, 1)
+        board[4][2] = Pawn('white', 4, 2)
+        board[3][4] = Pawn('white', 3, 4)
+        board[4][3] = Pawn('black', 4, 3)
+        board[3][5] = Pawn('black', 3, 5)
+        board[3][6] = Pawn('black', 3, 6)
+        moves = black_pawn.get_moves(board) + white_pawn.get_moves(board)
+        real_moves = [[4, 1], [3, 6]]
+        self.assertEqual(sorted(moves), sorted(real_moves))
+
 if __name__ == '__main__':
     unittest.main()
